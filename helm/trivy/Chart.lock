@@ -1,6 +1,6 @@
 dependencies:
 - name: trivy
   repository: ""
-  version: 0.25.0
-digest: sha256:953acb05931d811c2f46653510374cd9edc880219b0a9e14b4172f2378ac5a38
-generated: "2026-08-25T00:54:09.9758432Z"
+  version: 0.28.2
+digest: sha256:7fa77e398420a748b9018ee89fad94cc86f34cddc6876a5746d4ce8ba4c750b0
+generated: "2026-12-05T05:31:48.352589948Z"
