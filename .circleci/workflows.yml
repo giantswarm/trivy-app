@@ -5,7 +5,7 @@
 # workflow in .circleci/config.yml merges into this file at pipeline runtime.
 version: 2.1
 orbs:
-  architect: giantswarm/architect@10.18.0
+  architect: giantswarm/architect@10.20.0
 
 commands:
   # Pre-steps of the chart-test jobs: pull the images run-tests-with-ats starts
@@ -140,6 +140,29 @@ workflows:
             images: "gsoci.azurecr.io/giantswarm/app-test-suite:1.1.1 gsoci.azurecr.io/giantswarm/kind-node:v1.37.0"
         requires:
         - build-chart
+        filters:
+          branches:
+            ignore:
+            - main
+            - /^release-v?[0-9]+(\.[0-9]+)?\.x$/
+
+    # Branch chart push (opt-in): publish the dev chart after tests + the amd64
+    # branch image, coupled with push-to-registries above.
+    - architect/push-to-app-catalog:
+        executor: app-build-suite
+        context: architect
+        name: push-chart
+        app_catalog: giantswarm-catalog
+        app_catalog_test: giantswarm-test-catalog
+        chart: trivy
+        # `appVersion` is the version of the packaged application, and this chart
+        # packages an app built elsewhere, so that app's version is what
+        # Chart.yaml declares. Keep it; the chart version is still stamped.
+        override_app_version: false
+        attach_workspace: true
+        requires:
+        - pin-version
+        - execute-chart-tests
         filters:
           branches:
             ignore:
