@@ -2,10 +2,10 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'release: v0.74.0 [main] (#11037)...'
-      sha: e1fd17a0ea4a8cf24bc4b4dd7e2cfbf4bb31b994
+      commitTitle: 'release: v0.77.0 [main] (#11421)...'
+      sha: 4443afacf0ed5869ea54462418ba06d9aaecdc0d
       tags:
-      - v0.74.0
+      - v0.77.0
     path: .
   path: helm/trivy/charts
 kind: LockConfig
