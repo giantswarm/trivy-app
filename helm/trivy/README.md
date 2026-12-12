@@ -18,7 +18,7 @@ A Helm chart for trivy
 
 | Repository | Name | Version |
 |------------|------|---------|
-|  | trivy | 0.25.0 |
+|  | trivy | 0.28.2 |
 
 ## Values
 
