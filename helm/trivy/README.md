@@ -6,7 +6,7 @@ A Helm chart for trivy
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Giant Swarm applications team |  | <https://github.com/giantswarm/trivy-app> |
 
