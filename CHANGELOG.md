@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `trivy` to upstream version `v0.77.0`.
+
 ## [0.18.2] - 2026-12-01
 
 ### Added
